@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentallix - Registro de Especialistas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl"></div>
+
+        <!-- Encabezado -->
+        <div class="flex items-center gap-3 mb-6 border-b border-slate-850 pb-4">
+            <div class="bg-blue-600 text-white px-2.5 py-1 rounded-lg font-black text-xl tracking-wider">Mx</div>
+            <div>
+                <h2 class="text-xl font-black tracking-tight text-white">Únete a la Cartera Global</h2>
+                <p class="text-xs text-slate-400">Configura tu perfil y empieza a facturar en Moneda Fuerte</p>
+            </div>
+        </div>
+
+        <!-- Formulario con Inputs Identificados -->
+        <form class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nombre Completo</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="ph ph-user"></i></span>
+                    <input type="text" id="nombreInput" placeholder="Ej. Dr. Gabriel Mendoza" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 l-10 pr-4 text-sm focus:outline-none focus:border-blue-500 text-white transition-colors" required>
+                </div>
+            </div>
+
+            <!-- TODOS LOS ENFOQUES PSICOLÓGICOS INTEGRADOS -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Enfoque Psicológico Principal</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="ph ph-brain"></i></span>
+                    <select id="enfoqueSelect" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 l-10 pr-4 text-sm focus:outline-none focus:border-blue-500 text-slate-300 transition-colors appearance-none">
+                        <option value="Cognitivo-Conductual">Cognitivo-Conductual (Herramientas prácticas)</option>
+                        <option value="Psicoanálisis y Consultoría Forense">Psicoanálisis / Psicodinámico (Inconsciente)</option>
+                        <option value="Humanista / Gestalt">Humanista / Gestalt (Crecimiento personal)</option>
+                        <option value="Sistémico / Familiar">Sistémico / Familiar (Relaciones)</option>
+                        <option value="Neuropsicología Avanzada">Neuropsicología Avanzada</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tarifa por Sesión ($)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="ph ph-currency-usd"></i></span>
+                        <input type="number" id="tarifaInput" value="50" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 l-10 pr-4 text-sm focus:outline-none focus:border-blue-500 text-white transition-colors">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Billetera de Cobro (USDT)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="ph ph-wallet"></i></span>
+                        <input type="text" id="billeteraInput" placeholder="ID de Binance o Wallet" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 l-10 pr-4 text-sm focus:outline-none focus:border-blue-500 text-white transition-colors" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-500/5 border border-blue-500/10 rounded-xl p-3 text-[11px] text-blue-400 flex items-start gap-2">
+                <i class="ph ph-info font-bold text-base mt-0.5"></i>
+                <p>Al registrarte aceptas el peaje tecnológico de Mentallix. La plataforma retiene el 20% de comisión por el uso de la infraestructura de videollamada y procesamiento cripto/fiat.</p>
+            </div>
+
+            <!-- BOTÓN QUE ENVIARÁ LOS DATOS REALES -->
+            <button type="button" onclick="enviarPerfilAlServidor()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 rounded-xl transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+                <i class="ph ph-user-plus"></i> Publicar mi Perfil en la Cartera Real
+            </button>
+        </form>
+    </div>
+
+    <!-- CABLE DIGITAL DIRECTO AL PUERTO 5000 DE TU SERVIDOR -->
+    <script>
+        async function enviarPerfilAlServidor() {
+            const nombre = document.getElementById('nombreInput').value;
+            const enfoque = document.getElementById('enfoqueSelect').value;
+            const tarifa = parseFloat(document.getElementById('tarifaInput').value);
+            const billetera = document.getElementById('billeteraInput').value;
+
+            if(!nombre || !billetera) {
+                alert("Por favor, llena los campos obligatorios.");
+                return;
+            }
+
+            const paqueteFinanciero = {
+                id_consulta: Math.floor(Math.random() * 9000) + 1000, 
+                precio_total: tarifa,
+                enfoque: enfoque,
+                metodo_pago: "BINANCE_USDT"
+            };
+
+            alert("Conectando el formulario con el servidor Mentallix...");
+
+            try {
+                const respuesta = await fetch('http://localhost:5000/api/finalizar-sesion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(paqueteFinanciero)
+                });
+                
+                const resultado = await respuesta.json();
+                alert(`¡CONEXIÓN EXITOSA!\nEspecialista: ${nombre}\nTu comisión del 20% retenida: $${resultado.tu_ganancia.toFixed(2)} USDT.`);
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                alert("Error de red. Asegúrate de tener encendido tu servidor con 'node server.js'.");
+            }
+        }
+    </script>
+</body>
+</html>
